@@ -4,6 +4,7 @@ Run: streamlit run dashboard/app.py
 """
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -64,8 +65,13 @@ with explore:
         st.subheader("Strongest 15 reactions")
         st.caption("Ranked by the cautious score: higher means stronger evidence that the reaction is over-reported. "
                    "It does not measure how severe or likely the reaction is.")
-        st.bar_chart(rows.head(15), x="reaction", y="ic_lower_95", horizontal=True,
-                     sort="-ic_lower_95", x_label="Score", y_label="")
+        chart = alt.Chart(rows.head(15)).mark_bar().encode(
+            x=alt.X("ic_lower_95:Q", title="Score"),
+            y=alt.Y("reaction:N", sort="-x", title=None,
+                    axis=alt.Axis(labelLimit=420)),  # long reaction names stay readable
+            tooltip=[alt.Tooltip("reaction:N", title="Reaction"), alt.Tooltip("cases:Q", title="Cases"),
+                     alt.Tooltip("ic_lower_95:Q", title="Score")])
+        st.altair_chart(chart, width="stretch")
         st.subheader(f"All {len(rows):,} matching reactions")
         st.dataframe(
             rows[["reaction", "cases", "prr", "ror", "ic", "ic_lower_95"]],

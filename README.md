@@ -5,6 +5,8 @@ PostgreSQL · SQL · dbt · Python · Docker
 
 Built by [Ayaz Ahmad](https://github.com/ayazzahmad).
 
+**[Live dashboard](https://drug-safety.streamlit.app/)**
+
 Finds side effects that are reported unusually often for a medicine, using the US
 FDA Adverse Event Reporting System (FAERS), and measures how reliable those
 flags are against a published benchmark.

@@ -1,0 +1,12 @@
+faers:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: db
+      port: 5432
+      user: faers
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: faers
+      schema: clean
+      threads: 4

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: demo
+      - name: drug
+      - name: reac
+      - name: deleted

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: cases
+    columns:
+      - name: primaryid
+        tests: [not_null, unique]
+      - name: caseid
+        tests: [not_null, unique]
+  - name: case_drugs
+    columns:
+      - name: primaryid
+        tests: [not_null]
+      - name: ingredient
+        tests: [not_null]
+  - name: case_reactions
+    columns:
+      - name: primaryid
+        tests: [not_null]
+      - name: reaction
+        tests: [not_null]

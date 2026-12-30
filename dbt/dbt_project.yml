@@ -1,0 +1,9 @@
+name: faers
+version: "0.1.0"
+profile: faers
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  faers:
+    +materialized: table

@@ -89,6 +89,21 @@ After the method and data were fixed, the other half (87 drugs) was scored once:
 **AUC 0.833**, against 0.767 on the first half. The gap shows how much the score
 depends on which drugs are included.
 
+## Query tuning
+
+The benchmark evaluation matched drug names with a pattern against about two
+million case-drug rows. It now matches against the distinct ingredient names
+first, then joins on exact values.
+
+| Version | Median of 3 runs | Output |
+|---|---|---|
+| Before (`sql/perf/evaluation_before.sql`) | 75.2 s | 340 rows |
+| After (`sql/perf/evaluation_after.sql`) | 6.3 s | identical 340 rows |
+
+Raising `work_mem` from 4 MB to 64 MB was also tested and not adopted: no gain on
+the signals query (49.5 s to 51.2 s), about 16% on the drug table query (32.6 s
+to 27.4 s). Times are from `EXPLAIN ANALYZE` on one laptop with 16 GB of RAM.
+
 ## Limits
 
 - Reaction terms for each benchmark outcome were chosen by hand
@@ -102,7 +117,7 @@ depends on which drugs are included.
 
 ## Not built yet
 
-Duplicate detection, adjustment for the reason a drug was taken, query tuning,
+Duplicate detection, adjustment for the reason a drug was taken, further query tuning,
 scheduling, an API and dashboard, CI, and an early-warning backtest.
 
 ## Sources

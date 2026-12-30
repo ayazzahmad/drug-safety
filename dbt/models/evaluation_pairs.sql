@@ -4,15 +4,28 @@ with eligible as (
     select distinct primaryid from {{ ref('signal_reactions') }}
 ),
 
-drug_cases as (
-    select distinct p.drug, s.primaryid
-    from (select distinct drug from {{ ref('reference_pairs') }}) p
-    join {{ ref('signal_suspects') }} s
-      on s.ingredient = p.drug or s.ingredient like p.drug || ' %'
-    join eligible e on e.primaryid = s.primaryid
+-- Match names once, against the few thousand distinct ingredients, instead of
+-- pattern-matching millions of case rows (see sql/perf).
+ingredient_names as (
+    select distinct ingredient
+    from {{ ref('signal_suspects') }}
     -- single ingredients only, however a combination is written
-    where s.ingredient !~ '[\\;+/]| AND '
-      and s.ingredient <> 'ADENOSINE TRIPHOSPHATE'  -- a different substance, not a salt
+    where ingredient !~ '[\\;+/]| AND '
+      and ingredient <> 'ADENOSINE TRIPHOSPHATE'  -- a different substance, not a salt
+),
+
+drug_names as (
+    select p.drug, i.ingredient
+    from (select distinct drug from {{ ref('reference_pairs') }}) p
+    join ingredient_names i
+      on i.ingredient = p.drug or starts_with(i.ingredient, p.drug || ' ')
+),
+
+drug_cases as (
+    select distinct n.drug, s.primaryid
+    from drug_names n
+    join {{ ref('signal_suspects') }} s using (ingredient)
+    join eligible e on e.primaryid = s.primaryid
 ),
 
 outcome_cases as (

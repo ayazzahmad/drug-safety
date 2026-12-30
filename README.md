@@ -89,6 +89,15 @@ After the method and data were fixed, the other half (87 drugs) was scored once:
 **AUC 0.833**, against 0.767 on the first half. The gap shows how much the score
 depends on which drugs are included.
 
+## Dashboard
+
+Explore any drug's signals and see the benchmark scores. It reads the small
+exports in `dashboard/`, so it runs without the database or the downloads.
+
+```powershell
+docker compose up -d dashboard     # then open http://localhost:8501
+```
+
 ## Query tuning
 
 The benchmark evaluation matched drug names with a pattern against about two
@@ -118,7 +127,7 @@ to 27.4 s). Times are from `EXPLAIN ANALYZE` on one laptop with 16 GB of RAM.
 ## Not built yet
 
 Duplicate detection, adjustment for the reason a drug was taken, further query tuning,
-scheduling, an API and dashboard, CI, and an early-warning backtest.
+scheduling, an API, CI, and an early-warning backtest.
 
 ## Sources
 

@@ -55,6 +55,23 @@ FDA quarterly files -> raw schema (as received) -> dbt cleaning -> signals -> ev
   (`max_pairs_per_case`). Without this, 0.15% of cases produced 47% of all pairs
   in the first quarter.
 
+## Background
+
+New to the topic:
+
+- [Pharmacovigilance](https://en.wikipedia.org/wiki/Pharmacovigilance): how drug safety is monitored after a medicine is on sale
+- [FDA Adverse Event Reporting System](https://en.wikipedia.org/wiki/FDA_Adverse_Event_Reporting_System): where the data comes from and what it cannot show
+
+The FDA now calls the system the
+[Adverse Event Monitoring System (AEMS), formerly FAERS](https://www.fda.gov/drugs/surveillance/questions-and-answers-fdas-adverse-event-reporting-system-faers).
+This project uses the older name.
+
+Methods:
+
+- [Evans et al. 2001](https://doi.org/10.1002/pds.677): proportional reporting ratios, the source of the PRR signal rule
+- [Norén et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6331976): shrinkage that stops scores based on few reports from looking strong
+- [Ryan et al. 2013](https://link.springer.com/article/10.1007/s40264-013-0097-8): the reference set used for validation
+
 ## Run it
 
 Needs Docker and Python (tested with 3.15; no extra packages). Copy `.env.example`
